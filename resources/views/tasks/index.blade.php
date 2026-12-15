@@ -48,6 +48,7 @@
             @method('PATCH')
             <button type="submit" class="btn-success btn-sm">完了</button>
         </form>
+                                <a href="{{ route('tasks.edit', $task->id) }}" class="btn btn-accent btn-sm">編集</a>
     @endif
 </td>
                 </tr>

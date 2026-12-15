@@ -7,6 +7,17 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
+        /**
+     * バリデーションルールとエラーメッセージ（追加・編集で共通）
+     */
+    private array $rules = [
+        'name' => 'required|max:100',
+    ];
+
+    private array $messages = [
+        'name.required' => 'タスク名を入力してください。',
+        'name.max'      => 'タスク名は100文字以内で入力してください。',
+    ];
     /**
      * Display a listing of the resource.
      *
@@ -75,7 +86,10 @@ class TaskController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
-    {
+    {  
+        $task = Task::findOrFail($id);
+
+        return view('tasks.edit', compact('task'));
         //
     }
 
@@ -88,6 +102,18 @@ class TaskController extends Controller
      */
     public function update(Request $request, $id)
     {
+         $validated = $request->validate([
+            'name' => 'required|max:100',
+        ], [
+            'name.required' => 'タスク名を入力してください。',
+            'name.max'      => 'タスク名は100文字以内で入力してください。',
+        ]);
+
+        $task = Task::findOrFail($id);
+        $task->name = $validated['name'];
+        $task->save();
+
+        return redirect()->route('tasks.index');
         //
     }
 
