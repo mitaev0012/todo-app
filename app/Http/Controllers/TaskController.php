@@ -124,7 +124,10 @@ class TaskController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-    {
+    { $task = Task::findOrFail($id);
+        $task->delete();
+
+        return redirect()->route('tasks.index');
         //
     }
         /**
